@@ -1,1 +1,2 @@
-import { AppShell } from '../components/AppShell'; export default function Contas(){return <AppShell title="Contas & Carteiras" subtitle="Uma visão limpa de onde seu dinheiro está."><div className="placeholder-page"><h2>Contas e carteiras</h2><p>Vincule contas ao espaço pessoal ou empresarial.</p></div></AppShell>}
+import { AppShell } from '../components/AppShell'; import { AccountsPanel } from '@/components/modules/WorkspaceModules';
+export default function Contas(){return <AppShell title="Contas & Carteiras" subtitle="Uma visão limpa de onde seu dinheiro está."><AccountsPanel/></AppShell>}

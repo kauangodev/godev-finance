@@ -1,1 +1,2 @@
-import { AppShell } from '../components/AppShell'; export default function Configuracoes(){return <AppShell title="Configurações" subtitle="Defina padrões que aceleram seus próximos lançamentos."><div className="placeholder-page"><h2>Preferências de renda</h2><p>Valor da diária, frequência e métodos de recebimento.</p></div></AppShell>}
+import { AppShell } from '../components/AppShell'; import { SettingsPanel } from '@/components/modules/WorkspaceModules';
+export default function Configuracoes(){return <AppShell title="Configurações" subtitle="Defina padrões e exporte seu extrato."><SettingsPanel/></AppShell>}
