@@ -1,1 +1,1 @@
-export const ok=(data:unknown,meta:Record<string,unknown>={})=>Response.json({ok:true,data,meta}); export const fail=(code:string,message:string,status=400,details?:unknown)=>Response.json({ok:false,error:{code,message,details}}, {status});
+const noStore={headers:{'Cache-Control':'no-store, max-age=0'}}; export const ok=(data:unknown,meta:Record<string,unknown>={})=>Response.json({ok:true,data,meta},noStore); export const fail=(code:string,message:string,status=400,details?:unknown)=>Response.json({ok:false,error:{code,message,details}}, {...noStore,status});
