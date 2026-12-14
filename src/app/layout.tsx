@@ -1,3 +1,3 @@
-import type { Metadata, Viewport } from 'next'; import './globals.css'; import './premium.css'; import './auth.css'; import './brand.css'; import './bento.css'; import './modules.css';
-export const metadata: Metadata={title:'GoDev Finance',description:'Clareza para cada entrada.',icons:{icon:'/icon.png',apple:'/apple-icon.png'}}; export const viewport:Viewport={themeColor:'#090612'};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="pt-BR"><body>{children}</body></html>}
+import type { Metadata, Viewport } from 'next'; import './globals.css'; import './premium.css'; import './auth.css'; import './brand.css'; import './bento.css'; import './modules.css'; import './pwa.css'; import InstallPromptBanner from '@/components/pwa/InstallPromptBanner';
+export const metadata: Metadata={title:'GoDev Finance',description:'Gestão financeira pessoal e empresarial.',manifest:'/manifest.webmanifest',icons:{icon:'/icon.png',apple:'/apple-icon.png'},appleWebApp:{capable:true,statusBarStyle:'black-translucent',title:'GoDev Finance'}}; export const viewport:Viewport={themeColor:'#080610'};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="pt-BR"><body>{children}<InstallPromptBanner/></body></html>}
