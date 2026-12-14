@@ -1,0 +1,2 @@
+import { transactionInput } from '@/server/schemas'; import { repository } from '@/server/repositories/memory'; import { currentUserId } from '@/server/services/finance'; import { fail, ok } from '@/server/http';
+export async function GET(){return ok(await repository.listTransactions(currentUserId));} export async function POST(req:Request){try{const input=transactionInput.parse(await req.json());return ok(await repository.createTransaction(currentUserId,input),{created:true});}catch(e){return fail('VALIDATION_ERROR','Dados da transação inválidos',422,e);}}

@@ -1,0 +1,2 @@
+import { categoryInput } from '@/server/schemas'; import { repository } from '@/server/repositories/memory'; import { currentUserId } from '@/server/services/finance'; import { fail, ok } from '@/server/http';
+export async function GET(){return ok(await repository.listCategories(currentUserId));} export async function POST(req:Request){try{const input=categoryInput.parse(await req.json());return ok(await repository.createCategory(currentUserId,input),{created:true});}catch(e){return fail('VALIDATION_ERROR','Dados da categoria inválidos',422,e);}}

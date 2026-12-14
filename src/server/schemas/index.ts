@@ -1,0 +1,10 @@
+import { z } from 'zod';
+export const userSchema = z.object({ id: z.string(), email: z.string().email(), name: z.string(), createdAt: z.string() });
+export const accountSchema = z.object({ id: z.string(), userId: z.string(), name: z.string().min(2), type: z.enum(['checking','savings','card','cash','investment']), balanceCents: z.number().int(), color: z.string().default('#b6e4c2') });
+export const categorySchema = z.object({ id: z.string(), userId: z.string(), name: z.string().min(2), type: z.enum(['income','expense']), color: z.string(), icon: z.string() });
+export const transactionSchema = z.object({ id: z.string(), userId: z.string(), accountId: z.string(), categoryId: z.string().nullable(), amountCents: z.number().int().positive(), type: z.enum(['income','expense','transfer']), date: z.string(), status: z.enum(['paid','pending']), description: z.string().min(2), notes: z.string().optional() });
+export const budgetSchema = z.object({ id: z.string(), userId: z.string(), categoryId: z.string(), month: z.string(), limitCents: z.number().int().nonnegative() });
+export const accountInput = accountSchema.omit({ id: true, userId: true });
+export const categoryInput = categorySchema.omit({ id: true, userId: true });
+export const transactionInput = transactionSchema.omit({ id: true, userId: true });
+export type Account = z.infer<typeof accountSchema>; export type Category = z.infer<typeof categorySchema>; export type Transaction = z.infer<typeof transactionSchema>; export type Budget = z.infer<typeof budgetSchema>;

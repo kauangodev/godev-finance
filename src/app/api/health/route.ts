@@ -1,0 +1,1 @@
+import { ok } from '@/server/http'; export const dynamic='force-dynamic'; export function GET(){return ok({status:'healthy',timestamp:new Date().toISOString(),environment:process.env.NODE_ENV??'development',persistence:'temporary-adapter'},{service:'godev-finance-api'});}
