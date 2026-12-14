@@ -1,0 +1,2 @@
+import { revenuePresetSchema } from '@/server/schemas/revenue'; import { revenueRepository } from '@/server/repositories/revenue'; import { revenueUserId } from '@/server/services/revenues'; import { fail, ok } from '@/server/http';
+export async function GET(){return ok(await revenueRepository.listPresets(revenueUserId))}export async function PUT(req:Request){try{return ok(await revenueRepository.upsertPreset(revenueUserId,revenuePresetSchema.parse(await req.json())))}catch(e){return fail('VALIDATION_ERROR','Preset inválido',422,e)}}

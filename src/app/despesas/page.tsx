@@ -1,0 +1,1 @@
+import { AppShell } from '../components/AppShell'; export default function Despesas(){return <AppShell title="Despesas" subtitle="Acompanhe saídas e compromissos do contexto ativo."><div className="placeholder-page"><h2>Despesas</h2><p>O módulo está preparado para a próxima etapa.</p></div></AppShell>}
