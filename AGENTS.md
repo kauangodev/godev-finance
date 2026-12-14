@@ -4,3 +4,4 @@
 - Toda alteração deve passar por `npm run lint` e `npm run build`.
 - Após build: `git add`, commit Conventional Commits, `git push origin main` e deploy Vercel atualizado.
 - Manter Repository Pattern desacoplado e UI mobile-first sem overflow.
+- Após `npm run build`, limpar `.next` e reiniciar `npm run dev` para evitar corrupção do preview local.

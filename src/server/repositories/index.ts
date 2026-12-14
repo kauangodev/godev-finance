@@ -1,0 +1,2 @@
+import { isSupabaseConfigured } from '@/lib/supabase/config'; import { createClient } from '@/lib/supabase/server'; import { revenueRepository, type IRevenueRepository } from './revenue'; import { SupabaseRevenueRepository } from './supabase/revenues';
+export function getRevenueRepository(userId:string):IRevenueRepository{if(!isSupabaseConfigured())return revenueRepository;return new SupabaseRevenueRepository(createClient(),userId)}
